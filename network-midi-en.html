@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network MIDI Setup | Chord Atelier</title>
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;line-height:1.8;color:#12141a;max-width:720px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.7rem;line-height:1.35}h2{font-size:1.15rem;margin-top:2.2em}h3{font-size:1rem;margin-top:1.6em}a{color:#007aff}.bar{width:56px;height:6px;border-radius:3px;background:#007aff;margin:10px 0 28px}
+ol,ul{padding-left:1.4em}li{margin:.35em 0}.note{background:#f2f4f8;border-radius:10px;padding:12px 16px}.toc a{white-space:nowrap}
+footer{margin-top:56px;color:#667;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}footer{color:#999}.note{background:#1e2026}}</style>
+</head>
+<body>
+<h1>Enter Chords from a Keyboard on Your Mac</h1>
+<div class="bar"></div>
+<p>How to set up your Mac so you can play a MIDI keyboard connected to it and enter chords in Chord Atelier on your iPhone over Wi-Fi. The steps are the same when you use the app through iPhone Mirroring on your Mac.</p>
+<p class="note">Keyboard input is a Pro feature. The wording on your Mac differs a little between macOS versions. Choose your macOS below.</p>
+<p class="toc">Your macOS: <a href="#macos27">macOS Golden Gate 27</a> · <a href="#macos26">macOS Tahoe 26</a> · <a href="#macos15">macOS Sequoia 15</a></p>
+<p>To check your macOS, choose Apple menu → About This Mac.</p>
+
+<h2>On Your iPhone</h2>
+<ol>
+<li>Connect your iPhone and your Mac to the same Wi-Fi network.</li>
+<li>In Chord Atelier, go to Settings → Keyboard Input and turn on “Use Network MIDI”. If you are asked whether the app may find devices on your local network, choose Allow.</li>
+<li>Keep the app open until you finish the setup.</li>
+</ol>
+
+<h2 id="macos27">macOS Golden Gate 27 and macOS Tahoe 26</h2>
+<p id="macos26">These two versions have the same layout.</p>
+<ol>
+<li>On your Mac, open Audio MIDI Setup (in Applications → Utilities).</li>
+<li>Choose Window → Show MIDI Studio (⌘2).</li>
+<li>Open Network in MIDI Studio (the Configure Network Driver button in the toolbar). The MIDI Network Setup window appears.</li>
+<li>Click the + button below My Sessions on the left (Create New Session), then <strong>choose RTP</strong> from RTP and Network MIDI 2.0. Chord Atelier connects with RTP-MIDI, so a Network MIDI 2.0 session won’t connect.</li>
+<li>Select the checkbox of the session you created.</li>
+<li>In Session Details on the right, <strong>turn on Enabled</strong>. Until you do, the Connect button can’t be clicked.</li>
+<li>Select your iPhone’s name in Directory, then click Connect. When your iPhone appears in the list of connected peers, you’re connected.</li>
+<li>In Live Routings under Session Details, choose the MIDI keyboard connected to your Mac.</li>
+</ol>
+<p>There is a second + button below Sessions and Directories. It adds a device that doesn’t appear in Directory by its name and IP address. You usually don’t need it (see <a href="#trouble">If It Doesn’t Work</a>).</p>
+
+<h2 id="macos15">macOS Sequoia 15</h2>
+<ol>
+<li>On your Mac, open Audio MIDI Setup (in Applications → Utilities).</li>
+<li>Choose Window → Show MIDI Studio (⌘2).</li>
+<li>Open Network in MIDI Studio (the Configure Network Driver button in the toolbar).</li>
+<li>Click the Add button (+) below My Sessions on the left to create a session. This version doesn’t ask for a session type.</li>
+<li>Select the session’s checkbox to enable it.</li>
+<li>Select your iPhone’s name in Directory, then click Connect. When your iPhone appears in the Participants list, you’re connected.</li>
+<li>In the Live Routings pop-up menus, choose the MIDI keyboard connected to your Mac.</li>
+</ol>
+
+<h2>Next Time</h2>
+<p>Your Mac saves the session. Next time, turn on “Use Network MIDI” in the app, enable the session on your Mac, select your iPhone and click Connect.</p>
+
+<h2 id="trouble">If It Doesn’t Work</h2>
+<h3>Your iPhone Doesn’t Appear in Directory</h3>
+<ul>
+<li>Turn “Use Network MIDI” in the app off and on again.</li>
+<li>Check that your iPhone and Mac are on the same Wi-Fi network. Networks that block traffic between devices, such as guest Wi-Fi, won’t work.</li>
+<li>On your iPhone, check that Chord Atelier is on in Settings → Privacy &amp; Security → Local Network.</li>
+<li>If it still doesn’t appear, add it with the + button below Sessions and Directories. Use any name; the host is your iPhone’s IP address (on your iPhone, Settings → Wi-Fi → ⓘ next to your network) and the port is 5004.</li>
+</ul>
+<h3>Connected but No Chords Come In</h3>
+<ul>
+<li>Check that your MIDI keyboard is chosen in Live Routings.</li>
+<li>Check that the session’s name appears under Connected Devices in the app’s Settings → Keyboard Input.</li>
+</ul>
+<h3>Mac Firewall</h3>
+<p>If the firewall is on in System Settings → Network → Firewall and set to block all incoming connections, your iPhone may not connect.</p>
+
+<h2>Contact</h2>
+<p>If you still have trouble, please write to us with your Mac’s macOS version and your iPhone model and iOS version.</p>
+<p><a href="mailto:chordatelier@gmail.com">chordatelier@gmail.com</a></p>
+<footer><a href="network-midi.html">日本語</a> · <a href="support-en.html">Support</a> · <a href="privacy-en.html">Privacy Policy</a></footer>
+</body>
+</html>

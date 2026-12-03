@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネットワークMIDIの設定 | Chord Atelier</title>
+<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;line-height:1.8;color:#12141a;max-width:720px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.7rem;line-height:1.35}h2{font-size:1.15rem;margin-top:2.2em}h3{font-size:1rem;margin-top:1.6em}a{color:#007aff}.bar{width:56px;height:6px;border-radius:3px;background:#007aff;margin:10px 0 28px}
+ol,ul{padding-left:1.4em}li{margin:.35em 0}.note{background:#f2f4f8;border-radius:10px;padding:12px 16px}.toc a{white-space:nowrap}
+footer{margin-top:56px;color:#667;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#111;color:#eee}footer{color:#999}.note{background:#1e2026}}</style>
+</head>
+<body>
+<h1>Macの鍵盤からChordを入力する</h1>
+<div class="bar"></div>
+<p>Macにつないだ MIDI鍵盤から、Wi-Fi を通して iPhone の Chord Atelier へ Chord を入力するための、Mac 側の設定方法です。Mac の iPhoneミラーリングでアプリを使うときも、同じ手順です。</p>
+<p class="note">鍵盤からの入力は Pro で使えます。Mac の画面の言葉は、お使いの macOS によって少し違います。下の一覧から、お使いの macOS を選んでください。</p>
+<p class="toc">お使いの macOS：<a href="#macos27">macOS Golden Gate 27</a> ・ <a href="#macos26">macOS Tahoe 26</a> ・ <a href="#macos15">macOS Sequoia 15</a></p>
+<p>お使いの macOS は、画面左上のアップルメニュー →「この Mac について」で確かめられます。</p>
+
+<h2>iPhoneで準備する</h2>
+<ol>
+<li>iPhone と Mac を同じ Wi-Fi につなぎます。</li>
+<li>Chord Atelier の「設定」→「鍵盤からの入力」で「ネットワークMIDIを使う」をオンにします。はじめてオンにしたとき、ローカルネットワーク上の機器を探してよいか聞かれたら「許可」を選んでください。</li>
+<li>設定が終わるまで、アプリを開いたままにしておきます。</li>
+</ol>
+
+<h2 id="macos27">macOS Golden Gate 27 と macOS Tahoe 26</h2>
+<p id="macos26">この2つの版は、画面の作りが同じです。</p>
+<ol>
+<li>Mac で「Audio MIDI設定」を開きます（「アプリケーション」→「ユーティリティ」にあります）。</li>
+<li>「ウインドウ」→「MIDIスタジオを表示」を選びます（⌘2）。</li>
+<li>MIDIスタジオの「ネットワーク」を開きます（ツールバーの「ネットワークドライバを構成」ボタン）。「MIDIネットワーク設定」のウインドウが出ます。</li>
+<li>左の「セッション」の欄の下にある＋（新規セッションを作成）を押し、出てきた「RTP」と「ネットワークMIDI 2.0」のうち、<strong>「RTP」を選びます</strong>。Chord Atelier は RTP-MIDI でつなぐので、ネットワークMIDI 2.0 ではつながりません。</li>
+<li>作ったセッションのチェックボックスをオンにします。</li>
+<li>右の「セッション詳細情報」で、<strong>「有効」のスイッチをオンにします</strong>。オンにしないと、あとで押す「接続」のボタンが押せません。</li>
+<li>「ディレクトリ」に出る iPhone の名前を選び、「接続」を押します。「参加者」の欄に iPhone が出れば、つながっています（Apple のユーザガイドでは、この欄を「接続済みのピア」と呼んでいます）。</li>
+<li>「セッション詳細情報」の「ライブルーティング」で、Mac につないだ MIDI鍵盤を選びます。</li>
+</ol>
+<p>＋はもう1つ、「セッションとディレクトリ」の欄の下にもあります。こちらは、ディレクトリに出ない機器を名前と IP アドレスで手で足すためのものです。ふだんは使いません（<a href="#trouble">うまくいかないとき</a>を見てください）。</p>
+
+<h2 id="macos15">macOS Sequoia 15</h2>
+<ol>
+<li>Mac で「Audio MIDI設定」を開きます（「アプリケーション」→「ユーティリティ」にあります）。</li>
+<li>「ウインドウ」→「MIDIスタジオを表示」を選びます（⌘2）。</li>
+<li>MIDIスタジオの「ネットワーク」を開きます（ツールバーの「ネットワークドライバを構成」ボタン）。</li>
+<li>左の「セッション」の欄の下にある追加ボタン（＋）を押して、セッションを作ります。この版では種類を選ぶ画面は出ません。</li>
+<li>作ったセッションのチェックボックスをオンにして、セッションを有効にします。</li>
+<li>「ディレクトリ」に出る iPhone の名前を選び、「接続」を押します。つながった相手の一覧に iPhone が出れば、つながっています。</li>
+<li>「ライブルーティング」のポップアップメニューで、Mac につないだ MIDI鍵盤を選びます。</li>
+</ol>
+
+<h2>次からは</h2>
+<p>作ったセッションは Mac に保存されます。次からは、アプリで「ネットワークMIDIを使う」をオンにしてから、Mac でセッションを有効にし、iPhone を選んで「接続」を押すだけで使えます。</p>
+
+<h2 id="trouble">うまくいかないとき</h2>
+<h3>ディレクトリに iPhone が出ない</h3>
+<ul>
+<li>アプリの「ネットワークMIDIを使う」を、いちどオフにしてからオンにします。</li>
+<li>iPhone と Mac が同じ Wi-Fi か確かめます。ゲスト用の Wi-Fi など、機器どうしの通信を止めているネットワークではつながりません。</li>
+<li>iPhone の「設定」→「プライバシーとセキュリティ」→「ローカルネットワーク」で、Chord Atelier がオンになっているか確かめます。</li>
+<li>それでも出ないときは、「セッションとディレクトリ」の欄の下の＋で手で足します。名前は自由、ホストは iPhone の IP アドレス（iPhone の「設定」→「Wi-Fi」→ つないでいるネットワークの ⓘ で見られます）、ポートは 5004 です。</li>
+</ul>
+<h3>つながったのにChordが入らない</h3>
+<ul>
+<li>「ライブルーティング」で、MIDI鍵盤が選ばれているか確かめます。</li>
+<li>アプリの「設定」→「鍵盤からの入力」の「つながっている機器」に、セッションの名前が出ているか確かめます。</li>
+</ul>
+<h3>Macのファイアウォール</h3>
+<p>Mac の「システム設定」→「ネットワーク」→「ファイアウォール」がオンで、外からの接続をすべて止める設定になっていると、つながらないことがあります。</p>
+
+<h2>お問い合わせ</h2>
+<p>うまくいかないときは、Mac の macOS の版と iPhone の機種名・iOS のバージョンを書いて、次の連絡先へお送りください。</p>
+<p><a href="mailto:chordatelier@gmail.com">chordatelier@gmail.com</a></p>
+<footer><a href="network-midi-en.html">English</a> ・ <a href="index.html">サポート</a> ・ <a href="privacy.html">プライバシーポリシー</a></footer>
+</body>
+</html>
